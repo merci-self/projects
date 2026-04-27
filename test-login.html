@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Login</title>
+    <style>
+        body { font-family: Arial; background: #1a0e08; color: white; padding: 20px; }
+        .container { max-width: 400px; margin: 0 auto; }
+        input, button { width: 100%; padding: 10px; margin: 5px 0; border-radius: 5px; }
+        button { background: #8b4513; color: white; cursor: pointer; }
+        button:hover { background: #a0522d; }
+        .message { margin: 10px 0; padding: 10px; background: #2c1810; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Simple Test Login</h2>
+        
+        <div id="message" class="message" style="display: none;"></div>
+        
+        <form id="loginForm">
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+        
+        <h3>Register New User</h3>
+        <form id="registerForm">
+            <input type="text" id="regName" placeholder="Full Name" required>
+            <input type="email" id="regEmail" placeholder="Email" required>
+            <input type="password" id="regPassword" placeholder="Password" required>
+            <button type="submit">Register</button>
+        </form>
+        
+        <button onclick="testLocalStorage()">Test LocalStorage</button>
+        <button onclick="clearAll()">Clear All Data</button>
+    </div>
+
+    <script>
+        function showMessage(text, type = 'info') {
+            const messageEl = document.getElementById('message');
+            messageEl.textContent = text;
+            messageEl.style.display = 'block';
+            messageEl.style.background = type === 'success' ? '#2d5a2d' : '#5a2d2d';
+        }
+
+        // Test localStorage
+        function testLocalStorage() {
+            try {
+                localStorage.setItem('test', 'working');
+                const value = localStorage.getItem('test');
+                localStorage.removeItem('test');
+                showMessage('LocalStorage is working! Value: ' + value, 'success');
+            } catch (e) {
+                showMessage('LocalStorage error: ' + e.message);
+            }
+        }
+
+        // Clear all data
+        function clearAll() {
+            localStorage.clear();
+            showMessage('All data cleared', 'success');
+        }
+
+        // Registration
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            
+            // Get existing users
+            let users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            // Check if user exists
+            if (users.find(u => u.email === email)) {
+                showMessage('User already exists!');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                id: Date.now(),
+                name: name,
+                email: email,
+                password: password,
+                createdAt: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            showMessage('User registered successfully! You can now login.', 'success');
+            
+            // Clear form
+            document.getElementById('registerForm').reset();
+        });
+
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Get users
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            // Find user
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                // Store current user
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                localStorage.setItem('isLoggedIn', 'true');
+                
+                showMessage('Login successful! Redirecting...', 'success');
+                
+                // Redirect after 1 second
+                setTimeout(() => {
+                    window.location.href = 'pages/home.html';
+                }, 1000);
+                
+            } else {
+                showMessage('Invalid email or password!');
+            }
+        });
+
+        // Check if already logged in
+        window.addEventListener('load', function() {
+            if (localStorage.getItem('isLoggedIn') === 'true') {
+                showMessage('You are already logged in! Redirecting...', 'success');
+                setTimeout(() => {
+                    window.location.href = 'pages/home.html';
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+</html>

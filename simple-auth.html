@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Hub - Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #1a0e08;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+        
+        .auth-container {
+            background: #2c1810;
+            padding: 40px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid #d4a574;
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .auth-header h2 {
+            color: #d4a574;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .auth-header p {
+            color: #b8956a;
+            font-size: 0.9em;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #d4a574;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid rgba(212, 165, 116, 0.3);
+            border-radius: 8px;
+            background: rgba(26, 14, 8, 0.5);
+            color: #fff;
+            font-size: 16px;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #d4a574;
+        }
+        
+        .form-group input::placeholder {
+            color: #8b7355;
+        }
+        
+        .toggle-buttons {
+            display: flex;
+            margin-bottom: 30px;
+            background: rgba(26, 14, 8, 0.5);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .toggle-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            color: #b8956a;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .toggle-btn.active {
+            background: #d4a574;
+            color: #1a0e08;
+            font-weight: 600;
+        }
+        
+        .auth-btn {
+            width: 100%;
+            padding: 14px;
+            background: #8b4513;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .form-message {
+            text-align: center;
+            margin-top: 20px;
+            color: #b8956a;
+        }
+        
+        .form-message a {
+            color: #d4a574;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .form-message a:hover {
+            text-decoration: underline;
+        }
+        
+        .form {
+            display: none;
+        }
+        
+        .form.active {
+            display: block;
+        }
+        
+        .error-message {
+            background: rgba(139, 69, 19, 0.2);
+            border: 1px solid #8b4513;
+            color: #ff6b6b;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .success-message {
+            background: rgba(45, 90, 45, 0.2);
+            border: 1px solid #2d5a2d;
+            color: #6bff6b;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-header">
+            <h2>Fashion Hub</h2>
+            <p>Your premium men's fashion destination</p>
+        </div>
+        
+        <div class="toggle-buttons">
+            <button class="toggle-btn active" onclick="showLogin()">Login</button>
+            <button class="toggle-btn" onclick="showSignup()">Sign Up</button>
+        </div>
+        
+        <div id="message"></div>
+        
+        <!-- Login Form -->
+        <form id="loginForm" class="form active">
+            <div class="form-group">
+                <label for="loginEmail">Email</label>
+                <input type="email" id="loginEmail" name="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" name="password" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" class="auth-btn">Login</button>
+            <p class="form-message">Don't have an account? <a href="#" onclick="showSignup()">Sign up</a></p>
+        </form>
+        
+        <!-- Signup Form -->
+        <form id="signupForm" class="form">
+            <div class="form-group">
+                <label for="signupName">Full Name</label>
+                <input type="text" id="signupName" name="fullName" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+                <label for="signupEmail">Email</label>
+                <input type="email" id="signupEmail" name="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label for="signupPassword">Password</label>
+                <input type="password" id="signupPassword" name="password" placeholder="Create a password" required>
+            </div>
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+            </div>
+            <button type="submit" class="auth-btn">Sign Up</button>
+            <p class="form-message">Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+        </form>
+    </div>
+
+    <script>
+        function showMessage(text, type = 'error') {
+            const messageEl = document.getElementById('message');
+            messageEl.innerHTML = `<div class="${type}-message">${text}</div>`;
+            setTimeout(() => {
+                messageEl.innerHTML = '';
+            }, 3000);
+        }
+
+        function showLogin() {
+            document.getElementById('loginForm').classList.add('active');
+            document.getElementById('signupForm').classList.remove('active');
+            document.querySelectorAll('.toggle-btn')[0].classList.add('active');
+            document.querySelectorAll('.toggle-btn')[1].classList.remove('active');
+        }
+
+        function showSignup() {
+            document.getElementById('loginForm').classList.remove('active');
+            document.getElementById('signupForm').classList.add('active');
+            document.querySelectorAll('.toggle-btn')[0].classList.remove('active');
+            document.querySelectorAll('.toggle-btn')[1].classList.add('active');
+        }
+
+        // Login form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            
+            console.log('Login attempt - Email:', email, 'Password:', password);
+            
+            // Get users from localStorage
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            console.log('Stored users:', users);
+            
+            // Find user
+            const user = users.find(u => u.email === email && u.password === password);
+            console.log('Found user:', user);
+            
+            if (user) {
+                // Store current user
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                localStorage.setItem('isLoggedIn', 'true');
+                
+                showMessage('Login successful! Redirecting...', 'success');
+                
+                // Redirect to main page
+                setTimeout(() => {
+                    window.location.href = 'pages/main.html';
+                }, 1000);
+            } else {
+                showMessage('Invalid email or password');
+                console.log('Login failed - checking each user:');
+                users.forEach(u => {
+                    console.log('User email:', u.email, 'matches:', u.email === email);
+                    console.log('User password:', u.password, 'matches:', u.password === password);
+                });
+            }
+        });
+
+        // Signup form submission
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const fullName = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value.trim();
+            const confirmPassword = document.getElementById('confirmPassword').value.trim();
+            
+            console.log('Registration - Email:', email, 'Password:', password);
+            
+            // Validation
+            if (password !== confirmPassword) {
+                showMessage('Passwords do not match');
+                return;
+            }
+            
+            // Get existing users
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            console.log('Existing users:', users);
+            
+            // Check if user already exists
+            if (users.find(u => u.email === email)) {
+                showMessage('User already exists');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                id: Date.now(),
+                fullName: fullName,
+                email: email,
+                password: password,
+                role: 'customer',
+                createdAt: new Date().toISOString()
+            };
+            
+            console.log('Creating new user:', newUser);
+            
+            // Save user
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            console.log('Users after save:', JSON.parse(localStorage.getItem('users')));
+            
+            showMessage('Account created successfully! Please login.', 'success');
+            
+            // Switch to login form
+            showSignup();
+            setTimeout(showLogin, 1500);
+        });
+
+        // Check if already logged in
+        window.addEventListener('load', function() {
+            if (localStorage.getItem('isLoggedIn') === 'true') {
+                window.location.href = 'pages/main.html';
+            }
+        });
+    </script>
+</body>
+</html>

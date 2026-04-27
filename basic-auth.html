@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+</head>
+<body>
+    <h2>Login</h2>
+    
+    <div id="message"></div>
+    
+    <form id="loginForm">
+        <p>Email: <input type="email" id="email" required></p>
+        <p>Password: <input type="password" id="password" required></p>
+        <p><input type="submit" value="Login"></p>
+    </form>
+    
+    <hr>
+    
+    <h2>Register</h2>
+    
+    <form id="registerForm">
+        <p>Name: <input type="text" id="regName" required></p>
+        <p>Email: <input type="email" id="regEmail" required></p>
+        <p>Password: <input type="password" id="regPassword" required></p>
+        <p><input type="submit" value="Register"></p>
+    </form>
+
+    <script>
+        function showMessage(text) {
+            document.getElementById('message').innerHTML = '<p>' + text + '</p>';
+        }
+
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+            
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                localStorage.setItem('isLoggedIn', 'true');
+                showMessage('Login successful! Redirecting...');
+                setTimeout(() => {
+                    window.location.href = 'pages/main.html';
+                }, 1000);
+            } else {
+                showMessage('Invalid email or password');
+            }
+        });
+
+        // Register
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value.trim();
+            
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            if (users.find(u => u.email === email)) {
+                showMessage('User already exists');
+                return;
+            }
+            
+            const newUser = {
+                id: Date.now(),
+                name: name,
+                email: email,
+                password: password,
+                createdAt: new Date().toISOString()
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            showMessage('Account created! Please login.');
+        });
+
+        // Check if already logged in
+        if (localStorage.getItem('isLoggedIn') === 'true') {
+            window.location.href = 'pages/main.html';
+        }
+    </script>
+</body>
+</html>

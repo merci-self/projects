@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gentleman's Wardrobe - Men's Fashion Store</title>
+    <link rel="stylesheet" href="../css/ecommerce.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">Gentleman's Wardrobe</div>
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Shop</a></li>
+                    <li><a href="#cart">Cart (<span id="cartCount">0</span>)</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Welcome to Gentleman's Wardrobe</h1>
+                <p>Premium men's fashion delivered to your door</p>
+                <button class="cta-btn" onclick="scrollToProducts()">Shop Now</button>
+            </div>
+        </section>
+
+        <section id="products" class="products-section">
+            <div class="container">
+                <h2 class="section-title">Our Products</h2>
+                <div class="product-filters">
+                    <button class="filter-btn active" onclick="filterProducts('all')">All</button>
+                    <button class="filter-btn" onclick="filterProducts('shirts')">Shirts</button>
+                    <button class="filter-btn" onclick="filterProducts('pants')">Pants</button>
+                    <button class="filter-btn" onclick="filterProducts('shoes')">Shoes</button>
+                    <button class="filter-btn" onclick="filterProducts('accessories')">Accessories</button>
+                </div>
+                <div class="product-grid" id="productGrid">
+                    <!-- Products will be loaded by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <section id="cart" class="cart-section">
+            <div class="container">
+                <h2 class="section-title">Shopping Cart</h2>
+                <div class="cart-container">
+                    <div class="cart-items" id="cartItems">
+                        <!-- Cart items will be loaded by JavaScript -->
+                    </div>
+                    <div class="cart-summary">
+                        <h3>Order Summary</h3>
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping:</span>
+                            <span id="shipping">$5.00</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total:</span>
+                            <span id="total">$0.00</span>
+                        </div>
+                        <button class="checkout-btn" onclick="proceedToCheckout()">Proceed to Checkout</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="checkout" class="checkout-section">
+            <div class="container">
+                <h2 class="section-title">Checkout</h2>
+                <div class="checkout-form">
+                    <div class="form-section">
+                        <h3>Shipping Information</h3>
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="checkoutName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Address</label>
+                            <input type="text" id="checkoutAddress" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" id="checkoutPhone" required>
+                        </div>
+                    </div>
+                    <div class="form-section">
+                        <h3>Payment Information</h3>
+                        <div class="form-group">
+                            <label>Card Number</label>
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Expiry Date</label>
+                                <input type="text" id="expiryDate" placeholder="MM/YY" required>
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="text" id="cvv" placeholder="123" required>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="place-order-btn" onclick="placeOrder()">Place Order</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="about-content">
+                    <h2>About Us</h2>
+                    <p>Fashion Hub was founded in 2024 with a simple mission: provide premium men's fashion with exceptional style.</p>
+                    <p>We source our collections from top designers and curate each piece with care. Whether you're a fashion enthusiast or just looking to upgrade your wardrobe, we're here for you.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <h3>500+</h3>
+                            <p>Fashion Items</p>
+                        </div>
+                        <div class="stat">
+                            <h3>10K+</h3>
+                            <p>Happy Customers</p>
+                        </div>
+                        <div class="stat">
+                            <h3>5 Stars</h3>
+                            <p>Average Rating</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="fashion-box">
+                        <h3>Premium Fashion</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <h2 class="section-title">Visit Us</h2>
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <div class="contact-icon">Location</div>
+                        <h3>Location</h3>
+                        <p>123 Fashion Avenue<br>Style District, NY 10001</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">Clock</div>
+                        <h3>Hours</h3>
+                        <p>Mon-Fri: 6AM-8PM<br>Sat-Sun: 7AM-9PM</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">Phone</div>
+                        <h3>Contact</h3>
+                        <p>(555) 123-4567</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Gentleman's Wardrobe</h3>
+                    <p>Your trusted men's fashion destination</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow</h3>
+                    <div class="social-links">
+                        <a href="#">Facebook</a>
+                        <a href="#">Instagram</a>
+                        <a href="#">Twitter</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Gentleman's Wardrobe. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/api.js"></script>
+    <script>
+        
+        // Product data - Will be loaded from backend
+        let products = [];
+
+        let cart = [];
+        let currentFilter = 'all';
+
+        // API functions with XMLHttpRequest
+        const APIManager = {
+            getProducts() {
+                return new Promise((resolve) => {
+                    console.log('Starting products request...');
+                    
+                    const xhr = new XMLHttpRequest();
+                    xhr.open('GET', '/api/products', true);
+                    xhr.setRequestHeader('Content-Type', 'application/json');
+                    
+                    xhr.onreadystatechange = function() {
+                        console.log('Products readyState:', xhr.readyState, 'status:', xhr.status);
+                        
+                        if (xhr.readyState === 4) {
+                            console.log('Products response:', xhr.responseText);
+                            
+                            try {
+                                const products = JSON.parse(xhr.responseText);
+                                
+                                if (xhr.status >= 200 && xhr.status < 300) {
+                                    const mappedProducts = products.map(product => ({
+                                        id: product.id,
+                                        name: product.name,
+                                        category: product.category || 'shirts',
+                                        price: product.price,
+                                        image: product.image || "👔",
+                                        description: product.description || "Fashion item"
+                                    }));
+                                    resolve(mappedProducts);
+                                } else {
+                                    console.error('Products request failed:', xhr.status);
+                                    resolve([]);
+                                }
+                            } catch (error) {
+                                console.error('Products JSON parse error:', error);
+                                resolve([]);
+                            }
+                        }
+                    };
+                    
+                    xhr.onerror = function() {
+                        console.error('Products network error:', xhr);
+                        resolve([]);
+                    };
+                    
+                    try {
+                        xhr.send();
+                    } catch (error) {
+                        console.error('Products send error:', error);
+                        resolve([]);
+                    }
+                });
+            }
+        };
+
+        // Load all products from backend (for customers and admin)
+        async function loadAllProducts() {
+            try {
+                products = await APIManager.getProducts();
+                loadProducts();
+            } catch (error) {
+                console.error('Error loading products:', error);
+                showNotification('Failed to load products');
+            }
+        }
+
+        // Admin management functions
+        async function showAllUsers() {
+            try {
+                const response = await fetch('/api/users', {
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('token')
+                    }
+                });
+                const users = await response.json();
+                
+                const heroContent = document.querySelector('.hero-content');
+                heroContent.innerHTML = `
+                    <h1>All Users</h1>
+                    <div style="max-width: 1000px; margin: 0 auto; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background: #d4a574; color: white;">
+                                    <th style="padding: 10px;">Name</th>
+                                    <th style="padding: 10px;">Email</th>
+                                    <th style="padding: 10px;">Role</th>
+                                    <th style="padding: 10px;">Phone</th>
+                                    <th style="padding: 10px;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${users.map(user => `
+                                    <tr style="border-bottom: 1px solid #ddd;">
+                                        <td style="padding: 10px;">${user.fullName}</td>
+                                        <td style="padding: 10px;">${user.email}</td>
+                                        <td style="padding: 10px;">${user.role}</td>
+                                        <td style="padding: 10px;">${user.phoneNumber}</td>
+                                        <td style="padding: 10px;">
+                                            <button onclick="toggleUserRole('${user.id}')" style="margin-right: 5px;">Change Role</button>
+                                            <button onclick="deleteUser('${user.id}')" style="color: red;">Delete</button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Error loading users:', error);
+                showNotification('Failed to load users');
+            }
+        }
+
+        async function showAllOrders() {
+            try {
+                const response = await fetch('/api/orders', {
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('token')
+                    }
+                });
+                const orders = await response.json();
+                
+                const heroContent = document.querySelector('.hero-content');
+                heroContent.innerHTML = `
+                    <h1>All Orders</h1>
+                    <div style="max-width: 1000px; margin: 0 auto; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background: #d4a574; color: white;">
+                                    <th style="padding: 10px;">Order ID</th>
+                                    <th style="padding: 10px;">Customer</th>
+                                    <th style="padding: 10px;">Total</th>
+                                    <th style="padding: 10px;">Status</th>
+                                    <th style="padding: 10px;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${orders.map(order => `
+                                    <tr style="border-bottom: 1px solid #ddd;">
+                                        <td style="padding: 10px;">${order.id}</td>
+                                        <td style="padding: 10px;">${order.user?.fullName || 'N/A'}</td>
+                                        <td style="padding: 10px;">$${order.total}</td>
+                                        <td style="padding: 10px;">${order.status || 'pending'}</td>
+                                        <td style="padding: 10px;">
+                                            <button onclick="updateOrderStatus('${order.id}', 'approved')" style="margin-right: 5px;">Approve</button>
+                                            <button onclick="updateOrderStatus('${order.id}', 'rejected')" style="color: red;">Reject</button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Error loading orders:', error);
+                showNotification('Failed to load orders');
+            }
+        }
+
+        async function toggleUserRole(userId) {
+            const newRole = prompt('Enter new role (customer/seller/admin):');
+            if (!newRole) return;
+            
+            try {
+                const response = await fetch(`/api/users/${userId}/role`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + localStorage.getItem('token')
+                    },
+                    body: JSON.stringify({ role: newRole })
+                });
+                
+                if (response.ok) {
+                    showNotification('User role updated successfully!');
+                    showAllUsers();
+                } else {
+                    const error = await response.json();
+                    showNotification('Failed to update role: ' + (error.message || 'Unknown error'));
+                }
+            } catch (error) {
+                console.error('Error updating user role:', error);
+                showNotification('Failed to update user role');
+            }
+        }
+
+        async function deleteUser(userId) {
+            if (!confirm('Are you sure you want to delete this user?')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/users/${userId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('token')
+                    }
+                });
+                
+                if (response.ok) {
+                    showNotification('User deleted successfully!');
+                    showAllUsers();
+                } else {
+                    const error = await response.json();
+                    showNotification('Failed to delete user: ' + (error.message || 'Unknown error'));
+                }
+            } catch (error) {
+                console.error('Error deleting user:', error);
+                showNotification('Failed to delete user');
+            }
+        }
+
+        async function updateOrderStatus(orderId, status) {
+            try {
+                const response = await fetch(`/api/orders/${orderId}/status`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + localStorage.getItem('token')
+                    },
+                    body: JSON.stringify({ status })
+                });
+                
+                if (response.ok) {
+                    showNotification(`Order ${status} successfully!`);
+                    showAllOrders();
+                } else {
+                    const error = await response.json();
+                    showNotification('Failed to update order: ' + (error.message || 'Unknown error'));
+                }
+            } catch (error) {
+                console.error('Error updating order:', error);
+                showNotification('Failed to update order');
+            }
+        }
+
+        // Load seller's own products
+        async function loadSellerProducts() {
+            try {
+                const user = JSON.parse(localStorage.getItem('userData'));
+                const response = await fetch('/api/products?sellerId=' + user.id, {
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('token')
+                    }
+                });
+                const sellerProducts = await response.json();
+                products = sellerProducts;
+                loadProducts();
+            } catch (error) {
+                console.error('Error loading seller products:', error);
+                showNotification('Failed to load your products');
+            }
+        }
+
+        // Load products
+        function loadProducts() {
+            const productGrid = document.getElementById('productGrid');
+            const filteredProducts = currentFilter === 'all' 
+                ? products 
+                : products.filter(p => p.category === currentFilter);
+            
+            productGrid.innerHTML = '';
+            filteredProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'fashion-card';
+                
+                // Check if user is seller to show different actions
+                const user = JSON.parse(localStorage.getItem('userData') || '{}');
+                const isSeller = user.role === 'seller';
+                
+                if (isSeller) {
+                    productCard.innerHTML = `
+                        <div class="fashion-icon">${product.image}</div>
+                        <h3>${product.name}</h3>
+                        <p>${product.description}</p>
+                        <div class="price">$${product.price}</div>
+                        <div style="margin-top: 15px;">
+                            <button class="cta-btn" onclick="editProduct('${product.id}')" style="margin-right: 10px;">Edit</button>
+                            <button class="cta-btn" onclick="deleteProduct('${product.id}')" style="background: #dc3545;">Delete</button>
+                        </div>
+                    `;
+                } else {
+                    productCard.innerHTML = `
+                        <div class="fashion-icon">${product.image}</div>
+                        <h3>${product.name}</h3>
+                        <p>${product.description}</p>
+                        <div class="price">$${product.price}</div>
+                        <button class="cta-btn" onclick="addToCart('${product.id}')">Add to Cart</button>
+                    `;
+                }
+                
+                productGrid.appendChild(productCard);
+            });
+        }
+
+        // Filter products
+        function filterProducts(category) {
+            currentFilter = category;
+            
+            // Update active filter button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            loadProducts();
+        }
+
+        // Add to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            saveCart();
+            loadCart();
+            updateCartCount();
+            
+            // Show feedback
+            showNotification('Product added to cart!');
+        }
+
+        // Load cart
+        function loadCart() {
+            const cartItems = document.getElementById('cartItems');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="empty-cart">Your cart is empty</p>';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div class="item-info">
+                            <h4>${item.name}</h4>
+                            <p>$${item.price.toFixed(2)} x ${item.quantity}</p>
+                        </div>
+                        <div class="item-actions">
+                            <span class="item-total">$${(item.price * item.quantity).toFixed(2)}</span>
+                            <button class="remove-btn" onclick="removeFromCart(${item.id})">×</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            updateCartSummary();
+        }
+
+        // Remove from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            saveCart();
+            loadCart();
+            updateCartCount();
+        }
+
+        // Update cart summary
+        function updateCartSummary() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = cart.length > 0 ? 5.00 : 0;
+            const total = subtotal + shipping;
+            
+            document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('shipping').textContent = `$${shipping.toFixed(2)}`;
+            document.getElementById('total').textContent = `$${total.toFixed(2)}`;
+        }
+
+        // Update cart count
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        // Save cart to localStorage
+        function saveCart() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        // Load cart from localStorage
+        function loadCartFromStorage() {
+            const savedCart = localStorage.getItem('cart');
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+            }
+        }
+
+        // Scroll to products
+        function scrollToProducts() {
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Proceed to checkout
+        function proceedToCheckout() {
+            if (cart.length === 0) {
+                showNotification('Your cart is empty!');
+                return;
+            }
+            document.getElementById('checkout').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Place order
+        function placeOrder() {
+            const name = document.getElementById('checkoutName').value;
+            const address = document.getElementById('checkoutAddress').value;
+            const phone = document.getElementById('checkoutPhone').value;
+            
+            if (!name || !address || !phone) {
+                showNotification('Please fill in all required fields');
+                return;
+            }
+            
+            // Process order (in real app, this would be an API call)
+            const order = {
+                user: JSON.parse(localStorage.getItem('userData')),
+                items: cart,
+                total: document.getElementById('total').textContent,
+                shipping: { name, address, phone },
+                date: new Date().toISOString()
+            };
+            
+            // Save order
+            const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            orders.push(order);
+            localStorage.setItem('orders', JSON.stringify(orders));
+            
+            // Clear cart
+            cart = [];
+            saveCart();
+            loadCart();
+            updateCartCount();
+            
+            showNotification('Order placed successfully! Thank you for your purchase.');
+            
+            // Clear form
+            document.getElementById('checkoutName').value = '';
+            document.getElementById('checkoutAddress').value = '';
+            document.getElementById('checkoutPhone').value = '';
+            document.getElementById('cardNumber').value = '';
+            document.getElementById('expiryDate').value = '';
+            document.getElementById('cvv').value = '';
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Edit product function
+        async function editProduct(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            const heroContent = document.querySelector('.hero-content');
+            heroContent.innerHTML = `
+                <h1>Edit Product</h1>
+                <div style="max-width: 600px; margin: 0 auto; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                    <form onsubmit="updateProduct(event, '${productId}')">
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; color: #d4a574;">Product Name</label>
+                            <input type="text" id="editProductName" value="${product.name}" required style="width: 100%; padding: 10px; border: 1px solid #d4a574; border-radius: 5px; background: rgba(0,0,0,0.8); color: white;">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; color: #d4a574;">Category</label>
+                            <select id="editProductCategory" required style="width: 100%; padding: 10px; border: 1px solid #d4a574; border-radius: 5px; background: rgba(0,0,0,0.8); color: white;">
+                                <option value="shirts" ${product.category === 'shirts' ? 'selected' : ''}>Shirts</option>
+                                <option value="pants" ${product.category === 'pants' ? 'selected' : ''}>Pants</option>
+                                <option value="shoes" ${product.category === 'shoes' ? 'selected' : ''}>Shoes</option>
+                                <option value="accessories" ${product.category === 'accessories' ? 'selected' : ''}>Accessories</option>
+                            </select>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; color: #d4a574;">Price</label>
+                            <input type="number" id="editProductPrice" value="${product.price}" required min="0" step="0.01" style="width: 100%; padding: 10px; border: 1px solid #d4a574; border-radius: 5px; background: rgba(0,0,0,0.8); color: white;">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; color: #d4a574;">Description</label>
+                            <textarea id="editProductDescription" rows="4" style="width: 100%; padding: 10px; border: 1px solid #d4a574; border-radius: 5px; background: rgba(0,0,0,0.8); color: white;">${product.description}</textarea>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; color: #d4a574;">Image URL</label>
+                            <input type="url" id="editProductImage" value="${product.image || ''}" style="width: 100%; padding: 10px; border: 1px solid #d4a574; border-radius: 5px; background: rgba(0,0,0,0.8); color: white;">
+                        </div>
+                        <button type="submit" class="cta-btn" style="width: 100%;">Update Product</button>
+                        <button type="button" class="cta-btn" onclick="showSellerInterface(JSON.parse(localStorage.getItem('userData')))" style="width: 100%; margin-top: 10px; background: #666;">Cancel</button>
+                    </form>
+                </div>
+            `;
+        }
+
+        // Update product function
+        async function updateProduct(event, productId) {
+            event.preventDefault();
+            
+            const user = JSON.parse(localStorage.getItem('userData'));
+            const updatedProduct = {
+                name: document.getElementById('editProductName').value,
+                category: document.getElementById('editProductCategory').value,
+                price: parseFloat(document.getElementById('editProductPrice').value),
+                description: document.getElementById('editProductDescription').value,
+                image: document.getElementById('editProductImage').value || "👔",
+                sellerId: user.id
+            };
+            
+            try {
+                const response = await fetch(`/api/products/${productId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + localStorage.getItem('token')
+                    },
+                    body: JSON.stringify(updatedProduct)
+                });
+                
+                if (response.ok) {
+                    showNotification('Product updated successfully!');
+                    showSellerInterface(user);
+                } else {
+                    const error = await response.json();
+                    showNotification('Failed to update product: ' + (error.message || 'Unknown error'));
+                }
+            } catch (error) {
+                console.error('Error updating product:', error);
+                showNotification('Failed to update product');
+            }
+        }
+
+        // Delete product function
+        async function deleteProduct(productId) {
+            if (!confirm('Are you sure you want to delete this product?')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/products/${productId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('token')
+                    }
+                });
+                
+                if (response.ok) {
+                    showNotification('Product deleted successfully!');
+                    const user = JSON.parse(localStorage.getItem('userData'));
+                    showSellerInterface(user);
+                } else {
+                    const error = await response.json();
+                    showNotification('Failed to delete product: ' + (error.message || 'Unknown error'));
+                }
+            } catch (error) {
+                console.error('Error deleting product:', error);
+                showNotification('Failed to delete product');
+            }
+        }
+
+        // Show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Check login status and implement role-based routing
+        window.addEventListener('load', function() {
+            console.log('Main page loaded, checking authentication...');
+            
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const userData = localStorage.getItem('userData');
+            const token = localStorage.getItem('token');
+            
+            console.log('Main check - isLoggedIn:', isLoggedIn);
+            console.log('Main check - userData:', userData);
+            console.log('Main check - token:', token);
+            
+            // Validate authentication data
+            if (isLoggedIn !== 'true' || !userData || !token) {
+                console.log('Invalid authentication, redirecting to login...');
+                // Clear invalid data
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('userData');
+                localStorage.removeItem('token');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            try {
+                // Parse user data
+                const user = JSON.parse(userData);
+                console.log('User role:', user.role);
+                
+                // Role-based interface
+                if (user.role === 'admin') {
+                    console.log('Showing admin interface');
+                    showAdminInterface(user);
+                } else if (user.role === 'seller') {
+                    console.log('Showing seller interface');
+                    showSellerInterface(user);
+                } else {
+                    console.log('Showing customer interface');
+                    showCustomerInterface(user);
+                }
+            } catch (error) {
+                console.error('Error parsing user data:', error);
+                // Clear invalid data and redirect
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('userData');
+                localStorage.removeItem('token');
+                window.location.href = 'login.html';
+            }
+        });
+
+        // Show seller interface
+        function showSellerInterface(user) {
+            console.log('showSellerInterface called for user:', user);
+            
+            // Update navigation for seller
+            const navElement = document.querySelector('nav ul');
+            navElement.innerHTML = '';
+            
+            // Create navigation items
+            const navItems = [
+                { text: 'Dashboard', onclick: () => showSellerDashboard(user) },
+                { text: 'My Products', onclick: () => showSellerProducts(user) },
+                { text: 'Add Product', onclick: () => showAddProductForm() },
+                { text: 'Orders', onclick: () => showSellerOrders(user) },
+                { text: `Seller: ${user.fullName}`, isSpan: true },
+                { text: 'Logout', onclick: logout }
+            ];
+            
+            // Add navigation items
+            navItems.forEach(item => {
+                if (item.isSpan) {
+                    const li = document.createElement('li');
+                    const span = document.createElement('span');
+                    span.style.color = '#d4a574';
+                    span.textContent = item.text;
+                    li.appendChild(span);
+                    navElement.appendChild(li);
+                } else {
+                    const li = document.createElement('li');
+                    const a = document.createElement('a');
+                    a.href = '#';
+                    a.onclick = item.onclick;
+                    a.textContent = item.text;
+                    li.appendChild(a);
+                    navElement.appendChild(li);
+                }
+            });
+            
+            console.log('Seller navigation updated');
+            showSellerDashboard(user);
+        }
+
+        // Show seller dashboard
+        function showSellerDashboard(user) {
+            const heroContent = document.querySelector('.hero-content');
+            heroContent.innerHTML = `
+                <h1>Seller Dashboard</h1>
+                <p>Manage your fashion store and products</p>
+                <div style="margin-top: 30px;">
+                    <button class="cta-btn" onclick="showAddProductForm()">Add New Product</button>
+                    <button class="cta-btn" onclick="showSellerProducts()" style="margin-left: 20px;">Manage Products</button>
+                    <button class="cta-btn" onclick="showSellerOrders()" style="margin-left: 20px;">View Orders</button>
+                </div>
+                <div style="margin-top: 40px; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                    <h3>Shop Statistics</h3>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px;">
+                        <div style="text-align: center; padding: 15px; background: rgba(212,165,116,0.2); border-radius: 10px;">
+                            <h4 style="color: #d4a574;">Total Products</h4>
+                            <p id="totalProducts" style="font-size: 2rem; margin: 10px 0;">0</p>
+                        </div>
+                        <div style="text-align: center; padding: 15px; background: rgba(212,165,116,0.2); border-radius: 10px;">
+                            <h4 style="color: #d4a574;">Total Orders</h4>
+                            <p id="totalOrders" style="font-size: 2rem; margin: 10px 0;">0</p>
+                        </div>
+                        <div style="text-align: center; padding: 15px; background: rgba(212,165,116,0.2); border-radius: 10px;">
+                            <h4 style="color: #d4a574;">Revenue</h4>
+                            <p id="totalRevenue" style="font-size: 2rem; margin: 10px 0;">$0</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Load seller statistics
+            loadSellerStats();
+        }
+
+        // Show seller products
+        function showSellerProducts(user) {
+            const heroContent = document.querySelector('.hero-content');
+            heroContent.innerHTML = `
+                <h1>My Products</h1>
+                <p>Manage your fashion inventory</p>
+                <div style="margin-top: 20px;">
+                    <button class="cta-btn" onclick="showAddProductForm()">Add New Product</button>
+                </div>
+                <div id="sellerProductsList" style="margin-top: 30px;">
+                    <p>Loading your products...</p>
+                </div>
+            `;
+            loadSellerProducts();
+        }
+
+        // Show seller orders
+        function showSellerOrders(user) {
+            const heroContent = document.querySelector('.hero-content');
+            heroContent.innerHTML = `
+                <h1>My Orders</h1>
+                <p>Manage customer orders for your products</p>
+                <div id="sellerOrdersList" style="margin-top: 30px;">
+                    <p>Loading your orders...</p>
+                </div>
+            `;
+            loadSellerOrders();
+        }
+
+        // Load seller statistics
+        async function loadSellerStats() {
+            try {
+                const user = JSON.parse(localStorage.getItem('userData'));
+                const response = await fetch('/api/products?sellerId=' + user.id, {
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('token')
+                    }
+                });
+                const products = await response.json();
+                
+                const ordersResponse = await fetch('/api/orders?sellerId=' + user.id, {
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('token')
+                    }
+                });
+                const orders = await ordersResponse.json();
+                
+                // Update statistics
+                document.getElementById('totalProducts').textContent = products.length;
+                document.getElementById('totalOrders').textContent = orders.length;
+                
+                const revenue = orders.reduce((total, order) => {
+                    return total + (order.status === 'approved' ? parseFloat(order.total) : 0);
+                }, 0);
+                document.getElementById('totalRevenue').textContent = '$' + revenue.toFixed(2);
+                
+            } catch (error) {
+                console.error('Error loading seller stats:', error);
+            }
+        }
+
+        // Load seller orders
+        async function loadSellerOrders() {
+            try {
+                const user = JSON.parse(localStorage.getItem('userData'));
+                const response = await fetch('/api/orders?sellerId=' + user.id, {
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('token')
+                    }
+                });
+                const orders = await response.json();
+                
+                const ordersList = document.getElementById('sellerOrdersList');
+                if (orders.length === 0) {
+                    ordersList.innerHTML = '<p>No orders found.</p>';
+                    return;
+                }
+                
+                ordersList.innerHTML = `
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: #d4a574; color: white;">
+                                <th style="padding: 10px;">Order ID</th>
+                                <th style="padding: 10px;">Customer</th>
+                                <th style="padding: 10px;">Products</th>
+                                <th style="padding: 10px;">Total</th>
+                                <th style="padding: 10px;">Status</th>
+                                <th style="padding: 10px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${orders.map(order => `
+                                <tr style="border-bottom: 1px solid #ddd;">
+                                    <td style="padding: 10px;">${order.id}</td>
+                                    <td style="padding: 10px;">${order.user?.fullName || 'N/A'}</td>
+                                    <td style="padding: 10px;">${order.items?.length || 0} items</td>
+                                    <td style="padding: 10px;">$${order.total}</td>
+                                    <td style="padding: 10px;">${order.status || 'pending'}</td>
+                                    <td style="padding: 10px;">
+                                        ${order.status === 'pending' ? `
+                                            <button onclick="updateOrderStatus('${order.id}', 'approved')" style="margin-right: 5px;">Approve</button>
+                                            <button onclick="updateOrderStatus('${order.id}', 'rejected')" style="color: red;">Reject</button>
+                                        ` : order.status}
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+                
+            } catch (error) {
+                console.error('Error loading seller orders:', error);
+                document.getElementById('sellerOrdersList').innerHTML = '<p>Failed to load orders.</p>';
+            }
+        }
+            
+            // Update hero section for seller
+            const heroContent = document.querySelector('.hero-content');
+            heroContent.innerHTML = `
+                <h1>Seller Dashboard</h1>
+                <p>Manage your fashion store and products</p>
+                <div style="margin-top: 30px;">
+                    <button class="cta-btn" onclick="showAddProductForm()">Add New Product</button>
+                    <button class="cta-btn" onclick="showProductManagement()" style="margin-left: 20px;">Manage Products</button>
+                </div>
+            `;
+            
+            // Hide customer-specific sections
+            document.getElementById('products').style.display = 'none';
+            document.getElementById('cart').style.display = 'none';
+            document.getElementById('checkout').style.display = 'none';
+            document.getElementById('about').style.display = 'none';
+            document.getElementById('contact').style.display = 'none';
+            
+            // Load seller-specific content
+            loadSellerProducts();
+        }
+
+        // Show admin interface
+        function showAdminInterface(user) {
+            console.log('showAdminInterface called for user:', user);
+            
+            // Update navigation for admin
+            const navElement = document.querySelector('nav ul');
+            navElement.innerHTML = '';
+            
+            // Create admin navigation items
+            const navItems = [
+                { text: 'Dashboard', onclick: () => showAdminDashboard(user) },
+                { text: 'Users', onclick: () => showAllUsers() },
+                { text: 'Products', onclick: () => showAllProducts() },
+                { text: 'Orders', onclick: () => showAllOrders() },
+                { text: 'Analytics', onclick: () => showAdminAnalytics() },
+                { text: `Admin: ${user.fullName}`, isSpan: true },
+                { text: 'Logout', onclick: logout }
+            ];
+            
+            // Add navigation items
+            navItems.forEach(item => {
+                if (item.isSpan) {
+                    const li = document.createElement('li');
+                    const span = document.createElement('span');
+                    span.style.color = '#d4a574';
+                    span.textContent = item.text;
+                    li.appendChild(span);
+                    navElement.appendChild(li);
+                } else {
+                    const li = document.createElement('li');
+                    const a = document.createElement('a');
+                    a.href = '#';
+                    a.onclick = item.onclick;
+                    a.textContent = item.text;
+                    li.appendChild(a);
+                    navElement.appendChild(li);
+                }
+            });
+            
+            // Hide customer-specific sections
+            document.getElementById('products').style.display = 'none';
+            document.getElementById('cart').style.display = 'none';
+            document.getElementById('checkout').style.display = 'none';
+            document.getElementById('about').style.display = 'none';
+            document.getElementById('contact').style.display = 'none';
+            
+            // Load admin data
+            showAdminDashboard(user);
+        }
+
+        // Show admin dashboard
+        function showAdminDashboard(user) {
+            const heroContent = document.querySelector('.hero-content');
+            heroContent.innerHTML = `
+                <h1>Admin Dashboard</h1>
+                <p>System Overview and Management</p>
+                <div style="margin-top: 30px;">
+                    <button class="cta-btn" onclick="showAllUsers()">Manage Users</button>
+                    <button class="cta-btn" onclick="showAllProducts()" style="margin-left: 20px;">Manage Products</button>
+                    <button class="cta-btn" onclick="showAllOrders()" style="margin-left: 20px;">Manage Orders</button>
+                    <button class="cta-btn" onclick="showAdminAnalytics()" style="margin-left: 20px;">Analytics</button>
+                </div>
+                <div style="margin-top: 40px; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                    <h3>System Statistics</h3>
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 20px;">
+                        <div style="text-align: center; padding: 15px; background: rgba(212,165,116,0.2); border-radius: 10px;">
+                            <h4 style="color: #d4a574;">Total Users</h4>
+                            <p id="totalUsers" style="font-size: 2rem; margin: 10px 0;">0</p>
+                        </div>
+                        <div style="text-align: center; padding: 15px; background: rgba(212,165,116,0.2); border-radius: 10px;">
+                            <h4 style="color: #d4a574;">Total Products</h4>
+                            <p id="totalProducts" style="font-size: 2rem; margin: 10px 0;">0</p>
+                        </div>
+                        <div style="text-align: center; padding: 15px; background: rgba(212,165,116,0.2); border-radius: 10px;">
+                            <h4 style="color: #d4a574;">Total Orders</h4>
+                            <p id="totalOrders" style="font-size: 2rem; margin: 10px 0;">0</p>
+                        </div>
+                        <div style="text-align: center; padding: 15px; background: rgba(212,165,116,0.2); border-radius: 10px;">
+                            <h4 style="color: #d4a574;">Total Revenue</h4>
+                            <p id="totalRevenue" style="font-size: 2rem; margin: 10px 0;">$0</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Load admin statistics
+            loadAdminStats();
+        }
+
+        // Show admin analytics
+        function showAdminAnalytics() {
+            const heroContent = document.querySelector('.hero-content');
+            heroContent.innerHTML = `
+                <h1>System Analytics</h1>
+                <p>Detailed insights and metrics</p>
+                <div style="margin-top: 30px; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                    <h3>User Distribution</h3>
+                    <div id="userAnalytics" style="margin-top: 20px;">
+                        <p>Loading analytics...</p>
+                    </div>
+                </div>
+                <div style="margin-top: 30px; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                    <h3>Order Statistics</h3>
+                    <div id="orderAnalytics" style="margin-top: 20px;">
+                        <p>Loading analytics...</p>
+                    </div>
+                </div>
+            `;
+            loadAdminAnalytics();
+        }
+
+        // Load admin statistics
+        async function loadAdminStats() {
+            try {
+                const [usersResponse, productsResponse, ordersResponse] = await Promise.all([
+                    fetch('/api/users', { headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') } }),
+                    fetch('/api/products', { headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') } }),
+                    fetch('/api/orders', { headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') } })
+                ]);
+                
+                const users = await usersResponse.json();
+                const products = await productsResponse.json();
+                const orders = await ordersResponse.json();
+                
+                // Update statistics
+                document.getElementById('totalUsers').textContent = users.length;
+                document.getElementById('totalProducts').textContent = products.length;
+                document.getElementById('totalOrders').textContent = orders.length;
+                
+                const revenue = orders.reduce((total, order) => {
+                    return total + (order.status === 'approved' ? parseFloat(order.total) : 0);
+                }, 0);
+                document.getElementById('totalRevenue').textContent = '$' + revenue.toFixed(2);
+                
+            } catch (error) {
+                console.error('Error loading admin stats:', error);
+            }
+        }
+
+        // Load admin analytics
+        async function loadAdminAnalytics() {
+            try {
+                const [usersResponse, ordersResponse] = await Promise.all([
+                    fetch('/api/users', { headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') } }),
+                    fetch('/api/orders', { headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') } })
+                ]);
+                
+                const users = await usersResponse.json();
+                const orders = await ordersResponse.json();
+                
+                // User distribution
+                const userDistribution = users.reduce((acc, user) => {
+                    acc[user.role] = (acc[user.role] || 0) + 1;
+                    return acc;
+                }, {});
+                
+                const userAnalytics = document.getElementById('userAnalytics');
+                userAnalytics.innerHTML = `
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+                        <div style="text-align: center; padding: 15px; background: rgba(212,165,116,0.2); border-radius: 10px;">
+                            <h4>Customers</h4>
+                            <p style="font-size: 1.5rem; margin: 10px 0;">${userDistribution.customer || 0}</p>
+                        </div>
+                        <div style="text-align: center; padding: 15px; background: rgba(212,165,116,0.2); border-radius: 10px;">
+                            <h4>Sellers</h4>
+                            <p style="font-size: 1.5rem; margin: 10px 0;">${userDistribution.seller || 0}</p>
+                        </div>
+                        <div style="text-align: center; padding: 15px; background: rgba(212,165,116,0.2); border-radius: 10px;">
+                            <h4>Admins</h4>
+                            <p style="font-size: 1.5rem; margin: 10px 0;">${userDistribution.admin || 0}</p>
+                        </div>
+                    </div>
+                `;
+                
+                // Order status distribution
+                const orderDistribution = orders.reduce((acc, order) => {
+                    acc[order.status || 'pending'] = (acc[order.status || 'pending'] || 0) + 1;
+                    return acc;
+                }, {});
+                
+                const orderAnalytics = document.getElementById('orderAnalytics');
+                orderAnalytics.innerHTML = `
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+                        <div style="text-align: center; padding: 15px; background: rgba(255,165,0,0.2); border-radius: 10px;">
+                            <h4>Pending</h4>
+                            <p style="font-size: 1.5rem; margin: 10px 0;">${orderDistribution.pending || 0}</p>
+                        </div>
+                        <div style="text-align: center; padding: 15px; background: rgba(0,255,0,0.2); border-radius: 10px;">
+                            <h4>Approved</h4>
+                            <p style="font-size: 1.5rem; margin: 10px 0;">${orderDistribution.approved || 0}</p>
+                        </div>
+                        <div style="text-align: center; padding: 15px; background: rgba(255,0,0,0.2); border-radius: 10px;">
+                            <h4>Rejected</h4>
+                            <p style="font-size: 1.5rem; margin: 10px 0;">${orderDistribution.rejected || 0}</p>
+                        </div>
+                    </div>
+                `;
+                
+            } catch (error) {
+                console.error('Error loading admin analytics:', error);
+            }
+        }
+
+        // Show customer interface
+        function showCustomerInterface(user) {
+            console.log('showCustomerInterface called for user:', user);
+            
+            // Update navigation for customer
+            const navElement = document.querySelector('nav ul');
+            navElement.innerHTML = '';
+            
+            // Create customer navigation items
+            const navItems = [
+                { text: 'Shop', onclick: () => showCustomerShop(user) },
+                { text: 'My Orders', onclick: () => showCustomerOrders(user) },
+                { text: 'Profile', onclick: () => showCustomerProfile(user) },
+                { text: `Customer: ${user.fullName}`, isSpan: true },
+                { text: 'Logout', onclick: logout }
+            ];
+            
+            // Add navigation items
+            navItems.forEach(item => {
+                if (item.isSpan) {
+                    const li = document.createElement('li');
+                    const span = document.createElement('span');
+                    span.style.color = '#d4a574';
+                    span.textContent = item.text;
+                    li.appendChild(span);
+                    navElement.appendChild(li);
+                } else {
+                    const li = document.createElement('li');
+                    const a = document.createElement('a');
+                    a.href = '#';
+                    a.onclick = item.onclick;
+                    a.textContent = item.text;
+                    li.appendChild(a);
+                    navElement.appendChild(li);
+                }
+            });
+            
+            // Show customer-specific sections
+            document.getElementById('products').style.display = 'block';
+            document.getElementById('cart').style.display = 'block';
+            document.getElementById('checkout').style.display = 'block';
+            document.getElementById('about').style.display = 'block';
+            document.getElementById('contact').style.display = 'block';
+            
+            // Load customer data
+            showCustomerShop(user);
+        }
+
+        // Show customer shop
+        function showCustomerShop(user) {
+            const heroContent = document.querySelector('.hero-content');
+            heroContent.innerHTML = `
+                <h1>Fashion Shop</h1>
+                <p>Discover amazing fashion from our sellers</p>
+                <div style="margin-top: 20px;">
+                    <button class="cta-btn" onclick="showCustomerOrders()">View My Orders</button>
+                    <button class="cta-btn" onclick="showCustomerProfile()" style="margin-left: 20px;">My Profile</button>
+                </div>
+            `;
+            
+            // Load all products
+            loadAllProducts();
+        }
+
+        // Show customer orders
+        function showCustomerOrders(user) {
+            const heroContent = document.querySelector('.hero-content');
+            heroContent.innerHTML = `
+                <h1>My Orders</h1>
+                <p>Track your order history and status</p>
+                <div id="customerOrdersList" style="margin-top: 30px;">
+                    <p>Loading your orders...</p>
+                </div>
+            `;
+            loadCustomerOrders();
+        }
+
+        // Show customer profile
+        function showCustomerProfile(user) {
+            const heroContent = document.querySelector('.hero-content');
+            heroContent.innerHTML = `
+                <h1>My Profile</h1>
+                <p>Manage your account information</p>
+                <div style="margin-top: 30px; max-width: 600px; margin-left: auto; margin-right: auto; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                    <h3>Personal Information</h3>
+                    <div style="margin-top: 20px;">
+                        <p><strong>Name:</strong> ${user.fullName}</p>
+                        <p><strong>Email:</strong> ${user.email}</p>
+                        <p><strong>Phone:</strong> ${user.phoneNumber}</p>
+                        <p><strong>Location:</strong> ${user.location}</p>
+                        <p><strong>Age:</strong> ${user.age}</p>
+                        <p><strong>Gender:</strong> ${user.gender}</p>
+                        <p><strong>Role:</strong> ${user.role}</p>
+                    </div>
+                    <div style="margin-top: 30px;">
+                        <button class="cta-btn" onclick="showCustomerShop()">Back to Shop</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Load customer orders
+        async function loadCustomerOrders() {
+            try {
+                const user = JSON.parse(localStorage.getItem('userData'));
+                const response = await fetch('/api/orders?customerId=' + user.id, {
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('token')
+                    }
+                });
+                const orders = await response.json();
+                
+                const ordersList = document.getElementById('customerOrdersList');
+                if (orders.length === 0) {
+                    ordersList.innerHTML = '<p>No orders found.</p>';
+                    return;
+                }
+                
+                ordersList.innerHTML = `
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: #d4a574; color: white;">
+                                <th style="padding: 10px;">Order ID</th>
+                                <th style="padding: 10px;">Date</th>
+                                <th style="padding: 10px;">Products</th>
+                                <th style="padding: 10px;">Total</th>
+                                <th style="padding: 10px;">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${orders.map(order => `
+                                <tr style="border-bottom: 1px solid #ddd;">
+                                    <td style="padding: 10px;">${order.id}</td>
+                                    <td style="padding: 10px;">${new Date(order.date).toLocaleDateString()}</td>
+                                    <td style="padding: 10px;">${order.items?.length || 0} items</td>
+                                    <td style="padding: 10px;">$${order.total}</td>
+                                    <td style="padding: 10px;">
+                                        <span style="color: ${order.status === 'approved' ? 'green' : order.status === 'rejected' ? 'red' : 'orange'};">
+                                            ${order.status || 'pending'}
+                                        </span>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+                
+            } catch (error) {
+                console.error('Error loading customer orders:', error);
+                document.getElementById('customerOrdersList').innerHTML = '<p>Failed to load orders.</p>';
+            }
+        }
+
+        // Logout function
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userData');
+            window.location.href = 'login.html';
+        }
+
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

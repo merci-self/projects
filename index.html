@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Hub - Entry Point</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #2c1810 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+        }
+        
+        .entry-container {
+            text-align: center;
+            max-width: 600px;
+            padding: 3rem;
+            background: rgba(44, 24, 16, 0.9);
+            border: 2px solid #6b4423;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .logo {
+            margin-bottom: 2rem;
+        }
+        
+        .logo h1 {
+            font-size: 3rem;
+            color: #d4a574;
+            margin-bottom: 0.5rem;
+        }
+        
+        .logo p {
+            font-size: 1.2rem;
+            color: #8b5a3c;
+        }
+        
+        .description {
+            margin-bottom: 2rem;
+        }
+        
+        .description h2 {
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+        
+        .description p {
+            color: #8b5a3c;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .access-btn {
+            background: linear-gradient(135deg, #6b4423 0%, #8b5a3c 100%);
+            color: #ffffff;
+            border: none;
+            padding: 1.2rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(107, 68, 35, 0.4);
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .access-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(107, 68, 35, 0.6);
+        }
+        
+        .features {
+            margin-top: 2rem;
+            text-align: left;
+        }
+        
+        .features h3 {
+            color: #d4a574;
+            margin-bottom: 1rem;
+        }
+        
+        .features ul {
+            list-style: none;
+        }
+        
+        .features li {
+            color: #8b5a3c;
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .features li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #d4a574;
+        }
+    </style>
+</head>
+<body>
+    <div class="entry-container">
+        <div class="logo">
+            <h1>Fashion Hub</h1>
+            <p>Multi-Role Fashion E-commerce Platform</p>
+        </div>
+        
+        <div class="description">
+            <h2>Welcome to Fashion Hub</h2>
+            <p>A complete men's fashion e-commerce system with multi-role authentication.</p>
+            <p>Select your role to access the platform:</p>
+        </div>
+        
+        <a href="pages/login.html" class="access-btn">Enter Fashion Hub</a>
+        
+        <div class="features">
+            <h3>System Features:</h3>
+            <ul>
+                <li>Multi-Role Authentication (Admin, Seller, Customer)</li>
+                <li>Product Catalog with Categories</li>
+                <li>Shopping Cart & Checkout</li>
+                <li>Order Management</li>
+                <li>Responsive Design</li>
+                <li>Chocolate/Black Theme</li>
+            </ul>
+        </div>
+        
+        <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #6b4423;">
+            <p style="color: #6b4423; font-size: 0.9rem;">
+                Click "Enter Fashion Hub" to start using the system
+            </p>
+        </div>
+    </div>
+</body>
+</html>
